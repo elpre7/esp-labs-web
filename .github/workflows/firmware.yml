@@ -1,0 +1,62 @@
+# Compiles every lab with PlatformIO, for the guide's "install on the board" button.
+# Called by the Pages workflow; the result is one artifact per runner (binaries-0, binaries-1…).
+# A lab is compiled again only when the pinned firmware or the packing tool changes.
+name: Firmware
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The esp-labs commit to compile
+        type: string
+        required: true
+  push:
+    branches: [boton-instalar]
+
+permissions:
+  contents: read
+
+env:
+  FIRMWARE_REF: ${{ inputs.ref || '72f1fc1f5cb81a5fadb4ccc97b29bf5fc68fa30b' }}
+
+jobs:
+  compile:
+    name: Compile ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: binaries
+          key: binaries-${{ env.FIRMWARE_REF }}-${{ hashFiles('tools/binaries/build.ts', 'tools/binaries/pack.ts') }}-${{ matrix.shard }}of6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          repository: agharsallah/esp-labs
+          ref: ${{ env.FIRMWARE_REF }}
+          path: esp-labs-firmware
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          node-version-file: package.json
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          enable-cache: false
+      - name: Compile
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: node tools/binaries/build.ts --firmware esp-labs-firmware --out binaries --shard ${{ matrix.shard }}/6
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: binaries-${{ matrix.shard }}
+          path: binaries
+          if-no-files-found: error
+          retention-days: 7
