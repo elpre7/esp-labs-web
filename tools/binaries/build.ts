@@ -30,22 +30,21 @@ const all = layout.projects.flatMap(({ ini }) =>
 );
 const wanted = values.env ? all.filter((e) => values.env?.includes(e.env)) : shard(all, index, count);
 const commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-const pio = (args: readonly string[]) => ["run", "pio", ...args];
 
 mkdirSync(out, { recursive: true });
 for (const { env, dir } of wanted) {
   console.log(`::group::${env}`);
-  execFileSync("uv", pio(["run", "-d", dir, "-e", env]), { cwd: root, stdio: "inherit" });
-  const metadata: unknown = JSON.parse(
-    execFileSync("uv", pio(["project", "metadata", "-d", dir, "-e", env, "--json-output"]), {
-      cwd: root,
-      encoding: "utf8",
-      maxBuffer: 64 * 1024 * 1024,
-    }),
-  );
-  const parts = flashImages(metadata, env).map(({ address, path }) => {
-    const data = padToWord(readFileSync(path));
-    const part = describePart(address, data);
+  execFileSync("uv", ["run", "pio", "run", "-d", dir, "-e", env], { cwd: root, stdio: "inherit" });
+  const read = (name: string) => readFileSync(join(dir, ".pio", "build", env, name));
+  const images = flashImages(env, {
+    bootloader: read("bootloader.bin"),
+    partitions: read("partitions.bin"),
+    firmware: read("firmware.bin"),
+    factory: read("firmware.factory.bin"),
+  });
+  const parts = images.map((image) => {
+    const data = padToWord(image.data);
+    const part = describePart(image.address, data);
     writeFileSync(join(out, part.file), data);
     return part;
   });

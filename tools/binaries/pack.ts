@@ -24,33 +24,40 @@ export interface BinaryDoc {
 
 export interface FlashImage {
   readonly address: number;
-  readonly path: string;
+  readonly data: Uint8Array;
 }
 
-interface Metadata {
-  readonly prog_path?: string;
-  readonly extra?: {
-    readonly flash_images?: readonly { readonly offset: string; readonly path: string }[];
-    readonly application_offset?: string;
-  };
+/** What PlatformIO leaves in .pio/build/<env>/ for an ESP32-S3. */
+export interface BuildOutput {
+  readonly bootloader: Uint8Array;
+  readonly partitions: Uint8Array;
+  readonly firmware: Uint8Array;
+  /** firmware.factory.bin: everything above, plus the boot selector, merged at its address. */
+  readonly factory: Uint8Array;
 }
+
+/** Where the Arduino core puts each image on an ESP32-S3. */
+const ADDRESS = { bootloader: 0x0, partitions: 0x8000, bootSelector: 0xe000, firmware: 0x10000 } as const;
+
+const sameBytes = (a: Uint8Array, b: Uint8Array) => Buffer.compare(a, b) === 0;
 
 /**
- * The images of one environment, from `pio project metadata --json-output`: the bootloader, the
- * partition table and the boot selector (flash_images), then the program itself.
+ * The images `pio run -t upload` would write. The merged image is not shipped as it is: its
+ * padding would also erase what the board saved in between (a Wi-Fi password, paired phones).
+ * It is the proof that each image goes where PlatformIO puts it.
  */
-export function flashImages(metadata: unknown, env: string): FlashImage[] {
-  const meta = (metadata as Readonly<Record<string, Metadata | undefined>>)[env];
-  const program = meta?.prog_path?.replace(/\.elf$/, ".bin");
-  const images = meta?.extra?.flash_images ?? [];
-  const offset = meta?.extra?.application_offset;
-  if (!program || !offset || images.length === 0) throw new Error(`${env}: no flash images in the metadata`);
-  const parts = [...images, { offset, path: program }].map(({ offset: at, path }) => ({
-    address: Number(at),
-    path,
-  }));
-  if (parts.some((p) => !Number.isSafeInteger(p.address))) throw new Error(`${env}: bad flash offset`);
-  return parts.sort((a, b) => a.address - b.address);
+export function flashImages(env: string, build: BuildOutput): FlashImage[] {
+  const images = [
+    { address: ADDRESS.bootloader, data: build.bootloader },
+    { address: ADDRESS.partitions, data: build.partitions },
+    { address: ADDRESS.bootSelector, data: build.factory.subarray(ADDRESS.bootSelector, ADDRESS.firmware) },
+    { address: ADDRESS.firmware, data: build.firmware },
+  ];
+  for (const { address, data } of images) {
+    if (data.length === 0 || !sameBytes(data, build.factory.subarray(address, address + data.length)))
+      throw new Error(`${env}: 0x${address.toString(16)} differs from PlatformIO's merged image`);
+  }
+  return images;
 }
 
 /** Flash is written in words: pad with 0xff (erased flash), as the flasher would. */

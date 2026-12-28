@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
+      # A lab that does not compile should not hide the state of the others.
+      fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     steps:
