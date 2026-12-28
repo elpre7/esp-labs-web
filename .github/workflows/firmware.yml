@@ -62,3 +62,11 @@ jobs:
           path: binaries
           if-no-files-found: error
           retention-days: 7
+      # TEMPORARY, working branch only: hands one lab to the emulator test through the log.
+      - name: Dump
+        if: matrix.shard == 1
+        run: |
+          cd binaries
+          echo "DUMP-BEGIN"
+          tar cz 02-led.json $(grep -oE '[0-9a-f]{16}\.bin' 02-led.json) | base64 -w 4000
+          echo "DUMP-END"
