@@ -184,6 +184,16 @@ flowchart TB
 - **Learning aids**: guess first (a quiz or "what do you think?"), line-by-line player, line lens, new-word cards and the phrasebook (words you met are remembered), the map ("setup once, loop forever" and their calls), and an understanding ring (share of the lab's own code lines you read through stops, scenes or the lens).
 - **Checks**: `src/content/code/code-content.test.ts` fails when a lesson's env disappears or a hand-written tour anchor no longer matches the firmware.
 
+## Installing a lab on a real board
+
+Under a lesson's flash command, **Install on the board** (`features/install/`) does the same as `pio run -t upload` from Chrome or Edge on a computer, over Web Serial. Other browsers (phones, Safari, Firefox) get a line saying where to open the page.
+
+- **Where the programs come from.** `tools/binaries/build.ts` compiles the labs with PlatformIO and writes, per env, `<env>.json` (addresses, sizes, checksums) and its images, named after their content. `.github/workflows/firmware.yml` runs it on six runners for one pinned esp-labs commit and caches the result; the Pages workflow builds the code reader from the same commit. `tools/binaries/vite-plugin.ts` ships the folder (`BINARIES_DIR`) under `binaries/`; without it the button is not in the build.
+- **What is written.** Four images: bootloader, partition table, boot selector, program. `pack.ts` proves their addresses against PlatformIO's own merged image, but the merged image is not used: its padding would erase what the board saved (a Wi-Fi password, paired phones).
+- **Steps.** `use-install.ts` asks for the port first (the browser needs the click), `download.ts` fetches the images and checks each SHA-256, `flash.ts` drives Espressif's [esptool-js](https://github.com/espressif/esptool-js) (loaded on demand): connect, refuse anything but an ESP32-S3, write, compare each image with the MD5 the chip reads back, restart, free the port.
+- **Failures** are one of five problems (`problem.ts`), each with the fix in the reader's language. State is a pure reducer (`install-state.ts`).
+- The compiled labs are not precached: installing one needs a connection.
+
 ## Chip pages
 
 `#/datasheet` is a section of five lazily loaded pages about the ESP32-S3 itself (plan: [CHIP_PAGES_PLAN.md](CHIP_PAGES_PLAN.md)): the chip at a glance, pins, the peripheral atlas, one page per block, and memory, clocks and power modes. They show the curated 10% of the reference a maker needs, most important first (a headline sentence or number, three to five facts, then the chart or table, then a citation of the reference section), and they light up what the labs have used.

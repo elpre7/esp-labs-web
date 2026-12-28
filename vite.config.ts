@@ -4,6 +4,7 @@ import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { loadEnv } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { defineConfig } from "vitest/config";
+import { binariesPlugin } from "./tools/binaries/vite-plugin.ts";
 import { contributorsPlugin } from "./tools/contributors/vite-plugin.ts";
 import { firmwarePlugin } from "./tools/firmware/vite-plugin.ts";
 import { referencePlugin } from "./tools/reference/vite-plugin.ts";
@@ -37,6 +38,12 @@ export default defineConfig(({ mode }) => ({
           loadEnv(mode, process.cwd(), "").REFERENCE_FILE || "docs-llm/esp32-s3/ESP32-S3_REFERENCE.md",
           import.meta.url,
         ),
+      ),
+    }),
+    // BINARIES_DIR: the labs compiled by tools/binaries/build.ts, for the install button; optional.
+    binariesPlugin({
+      dir: fileURLToPath(
+        new URL(loadEnv(mode, process.cwd(), "").BINARIES_DIR || "../esp-labs-bin", import.meta.url),
       ),
     }),
     // The about dialog thanks the repo's contributors, fetched from GitHub when the build starts.

@@ -1,5 +1,7 @@
 # Builds the guide and publishes it on GitHub Pages: https://elpre7.github.io/esp-labs-web/
-# Runs on every push to main, or by hand (Actions → Pages → Run workflow) to pick up new firmware.
+# Runs on every push to main, or by hand (Actions → Pages → Run workflow).
+# The code the reader explains and the programs the install button flashes come from the same
+# esp-labs commit, pinned in firmware.yml.
 # Needs, once: Settings → Pages → Source: GitHub Actions.
 name: Pages
 
@@ -16,8 +18,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  firmware:
+    name: Firmware
+    uses: ./.github/workflows/firmware.yml
+
   build:
     name: Build
+    needs: firmware
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,14 +35,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: agharsallah/esp-labs
+          ref: ${{ needs.firmware.outputs.ref }}
           path: esp-labs-firmware
           persist-credentials: false
       - name: Place the firmware beside the guide
         run: mv esp-labs-firmware ../esp-labs
+      - name: Fetch the compiled labs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: binaries-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/esp-labs-bin
       - uses: ./.github/actions/setup
       - name: Build
         run: pnpm build
         env:
+          BINARIES_DIR: ${{ runner.temp }}/esp-labs-bin
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - name: Leave the source maps out of the site
         run: find dist -name '*.map' -delete

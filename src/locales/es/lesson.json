@@ -43,6 +43,23 @@
     "ticked_many": "{{ticked}} de {{count}} pasos marcados",
     "ticked_other": "{{ticked}} de {{count}} pasos marcados"
   },
+  "install": {
+    "button": "Instalar en la placa",
+    "again": "Instalar de nuevo",
+    "hint": "Conecta el puerto <b>COM</b> con un cable de datos y elígelo en la lista. Sustituye el programa que tenga ahora la placa.",
+    "keep": "Deja el cable conectado y esta página abierta.",
+    "elsewhere": "Para instalar este laboratorio en una placa real, abre esta página en Chrome o Edge en un ordenador.",
+    "preparing": "Hablando con la placa…",
+    "writing": "Grabando el laboratorio en la placa…",
+    "done": "Instalado y comprobado. Tu placa se ha reiniciado con este laboratorio.",
+    "problem": {
+      "busy": "Otro programa está usando el puerto. Cierra el monitor serie e inténtalo de nuevo.",
+      "noAnswer": "La placa no responde. Mantén <code>BOOT</code>, toca <code>RST</code>, suelta <code>BOOT</code> e inténtalo de nuevo.",
+      "wrongChip": "Esa placa no es un ESP32-S3. No se ha grabado nada en ella.",
+      "download": "No se pudo descargar el programa del laboratorio. Revisa tu conexión a internet e inténtalo de nuevo.",
+      "lost": "Se perdió la conexión mientras se grababa. Revisa el cable e instala de nuevo."
+    }
+  },
   "pins": {
     "label": "En la placa",
     "usb": "Puerto COM"

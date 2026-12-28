@@ -44,6 +44,23 @@
     "ticked_many": "{{ticked}} z {{count}} kroków odhaczonych",
     "ticked_other": "{{ticked}} z {{count}} kroku odhaczonego"
   },
+  "install": {
+    "button": "Zainstaluj na płytce",
+    "again": "Zainstaluj ponownie",
+    "hint": "Podłącz port <b>COM</b> kablem do transmisji danych, a potem wybierz go z listy. Zastąpi to program, który jest teraz na płytce.",
+    "keep": "Zostaw kabel podłączony, a tę stronę otwartą.",
+    "elsewhere": "Aby zainstalować ten lab na prawdziwej płytce, otwórz tę stronę w Chrome lub Edge na komputerze.",
+    "preparing": "Łączenie z płytką…",
+    "writing": "Zapisywanie labu na płytce…",
+    "done": "Zainstalowano i sprawdzono. Płytka uruchomiła się ponownie z tym labem.",
+    "problem": {
+      "busy": "Inny program używa tego portu. Zamknij monitor portu szeregowego i spróbuj ponownie.",
+      "noAnswer": "Płytka nie odpowiada. Przytrzymaj <code>BOOT</code>, naciśnij <code>RST</code>, puść <code>BOOT</code> i spróbuj ponownie.",
+      "wrongChip": "Ta płytka to nie ESP32-S3. Nic na niej nie zapisano.",
+      "download": "Nie udało się pobrać programu labu. Sprawdź połączenie z internetem i spróbuj ponownie.",
+      "lost": "Połączenie zostało przerwane podczas zapisu. Sprawdź kabel i zainstaluj ponownie."
+    }
+  },
   "pins": {
     "label": "Na płytce",
     "usb": "Port COM"

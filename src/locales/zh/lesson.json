@@ -41,6 +41,23 @@
     "allTicked": "所有步骤已勾选",
     "ticked_other": "已勾选 {{ticked}} / {{count}} 步"
   },
+  "install": {
+    "button": "安装到开发板",
+    "again": "重新安装",
+    "hint": "用数据线连接 <b>COM</b> 口，然后在列表中选择它。这会替换开发板上现有的程序。",
+    "keep": "保持数据线连接，不要关闭本页面。",
+    "elsewhere": "要把这个实验安装到真实的开发板上，请在电脑上用 Chrome 或 Edge 打开本页面。",
+    "preparing": "正在连接开发板…",
+    "writing": "正在把实验写入开发板…",
+    "done": "已安装并校验。你的开发板已重启并运行这个实验。",
+    "problem": {
+      "busy": "另一个程序正在占用这个端口。关闭串口监视器后再试一次。",
+      "noAnswer": "开发板没有响应。按住 <code>BOOT</code>，按一下 <code>RST</code>，松开 <code>BOOT</code>，然后再试一次。",
+      "wrongChip": "这块开发板不是 ESP32-S3，没有写入任何内容。",
+      "download": "实验程序下载失败。检查网络连接后再试一次。",
+      "lost": "写入过程中连接断开。检查数据线，然后重新安装。"
+    }
+  },
   "pins": {
     "label": "在开发板上",
     "usb": "COM 口"

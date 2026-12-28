@@ -42,6 +42,23 @@
     "ticked_one": "{{ticked}} of {{count}} step ticked",
     "ticked_other": "{{ticked}} of {{count}} steps ticked"
   },
+  "install": {
+    "button": "Install on the board",
+    "again": "Install again",
+    "hint": "Connect the <b>COM</b> port with a data cable, then pick it from the list. It replaces the program now on the board.",
+    "keep": "Leave the cable connected and this page open.",
+    "elsewhere": "To install this lab on a real board, open this page in Chrome or Edge on a computer.",
+    "preparing": "Talking to the board…",
+    "writing": "Writing the lab to the board…",
+    "done": "Installed and checked. Your board has restarted with this lab.",
+    "problem": {
+      "busy": "Another program is using the port. Close the serial monitor and try again.",
+      "noAnswer": "The board does not answer. Hold <code>BOOT</code>, tap <code>RST</code>, release <code>BOOT</code> and try again.",
+      "wrongChip": "That board is not an ESP32-S3. Nothing was written to it.",
+      "download": "The lab's program did not download. Check your internet connection and try again.",
+      "lost": "The connection was lost while writing. Check the cable and install again."
+    }
+  },
   "pins": {
     "label": "On the board",
     "usb": "COM port"

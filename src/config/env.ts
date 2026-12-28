@@ -7,6 +7,8 @@ const EnvSchema = z.object({
   VITE_FIRMWARE_URL: z._default(z.string().check(z.minLength(1)), "./firmware/"),
   // "" turns the reference reader off (set by tools/reference when REFERENCE_FILE is absent).
   VITE_REFERENCE_URL: z._default(z.string(), "./reference/"),
+  // "" leaves the "install on the board" button out (set by tools/binaries when no lab is compiled).
+  VITE_BINARIES_URL: z._default(z.string(), "./binaries/"),
   VITE_LABS_SOURCE_URL: z._default(
     z.string().check(z.minLength(1)),
     "https://github.com/agharsallah/esp-labs/tree/main/labs/",
@@ -31,6 +33,13 @@ export const env = {
       : parsed.VITE_REFERENCE_URL.endsWith("/")
         ? parsed.VITE_REFERENCE_URL
         : `${parsed.VITE_REFERENCE_URL}/`,
+  /** Base URL of the compiled labs, ending in "/"; null when the guide is built without them. */
+  binariesUrl:
+    parsed.VITE_BINARIES_URL === ""
+      ? null
+      : parsed.VITE_BINARIES_URL.endsWith("/")
+        ? parsed.VITE_BINARIES_URL
+        : `${parsed.VITE_BINARIES_URL}/`,
   /** Where each lab's PlatformIO project lives online, always ending in "/" (append the lab folder). */
   labsSourceUrl: parsed.VITE_LABS_SOURCE_URL.endsWith("/")
     ? parsed.VITE_LABS_SOURCE_URL

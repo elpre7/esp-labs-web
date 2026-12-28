@@ -1,5 +1,5 @@
 > [!NOTE]
-> Copia personal de [agharsallah/esp-labs-web](https://github.com/agharsallah/esp-labs-web) (licencia MIT, de Abderrehmen Gharsallah), publicada en **https://elpre7.github.io/esp-labs-web/?lang=es**. El README original sigue abajo; sus enlaces y sus instrucciones de Vercel son del proyecto original.
+> Copia personal de [agharsallah/esp-labs-web](https://github.com/agharsallah/esp-labs-web) (licencia MIT, de Abderrehmen Gharsallah), publicada en **https://elpre7.github.io/esp-labs-web/?lang=es**. Esta copia añade el botón **Instalar en la placa**, que graba cada laboratorio en un ESP32-S3 real desde Chrome o Edge en un ordenador. El README original sigue abajo; sus enlaces y sus instrucciones de Vercel son del proyecto original.
 
 <div align="center">
 
@@ -165,6 +165,8 @@ Copy `.env.example` to `.env` to override:
 | `FIRMWARE_DIR`         | `../esp-labs`                                         | Build time only: the firmware checkout the code reader shows  |
 | `REFERENCE_FILE`       | `docs-llm/esp32-s3/ESP32-S3_REFERENCE.md`             | Build time only: Espressif's reference (with its `images/`) for the datasheet reader and book; absent, they are off |
 | `VITE_REFERENCE_URL`   | `./reference/`                                        | Where the reference sections are read (set to `""` when there is no reference) |
+| `BINARIES_DIR`         | `../esp-labs-bin`                                     | Build time only: the compiled labs for the "Install on the board" button, written by `node tools/binaries/build.ts`; absent, there is no button |
+| `VITE_BINARIES_URL`    | `./binaries/`                                         | Where the compiled labs are read (`""` leaves the button out) |
 | `SITE_URL`             | `https://esp-labs-web.vercel.app/`                    | Build time only: the public address used by link previews, hreflang, `robots.txt` and `sitemap.xml` |
 
 ## Deploy to Vercel

@@ -41,6 +41,23 @@
     "allTicked": "所有步驟已勾選",
     "ticked_other": "已勾選 {{ticked}} / {{count}} 步"
   },
+  "install": {
+    "button": "安裝到開發板",
+    "again": "重新安裝",
+    "hint": "用傳輸線連接 <b>COM</b> 埠，然後在清單中選擇它。這會取代開發板上現有的程式。",
+    "keep": "保持傳輸線連接，不要關閉本頁面。",
+    "elsewhere": "要把這個實驗安裝到真正的開發板上，請在電腦上用 Chrome 或 Edge 開啟本頁面。",
+    "preparing": "正在連接開發板…",
+    "writing": "正在把實驗寫入開發板…",
+    "done": "已安裝並驗證。你的開發板已重新啟動並執行這個實驗。",
+    "problem": {
+      "busy": "另一個程式正在使用這個連接埠。關閉序列埠監視器後再試一次。",
+      "noAnswer": "開發板沒有回應。按住 <code>BOOT</code>，按一下 <code>RST</code>，放開 <code>BOOT</code>，然後再試一次。",
+      "wrongChip": "這塊開發板不是 ESP32-S3，沒有寫入任何內容。",
+      "download": "實驗程式下載失敗。檢查網路連線後再試一次。",
+      "lost": "寫入過程中連線中斷。檢查傳輸線，然後重新安裝。"
+    }
+  },
   "pins": {
     "label": "在開發板上",
     "usb": "COM 口"

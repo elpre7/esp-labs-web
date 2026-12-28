@@ -2,6 +2,9 @@ import { useTranslation } from "react-i18next";
 import { lessonPart } from "@/content/icons";
 import type { ResolvedLesson } from "@/domain/lesson";
 import type { LessonState } from "@/domain/progress";
+import { envOfCommand } from "@/features/code/queries";
+import { isInstallBuilt } from "@/features/install/download";
+import { InstallPanel } from "@/features/install/InstallPanel";
 import { StateBadge } from "@/features/progress/LessonState";
 import { goToSection } from "@/lib/active-section";
 import { CopyCommand } from "@/ui/CopyCommand";
@@ -37,6 +40,7 @@ export function LessonHeader({
 }) {
   const { t } = useTranslation("lesson");
   const share = steps.total ? steps.ticked / steps.total : 0;
+  const firmware = isInstallBuilt() ? envOfCommand(lesson.cmd) : undefined;
   return (
     <section
       id="sec-goal"
@@ -125,6 +129,7 @@ export function LessonHeader({
       </div>
 
       {lesson.cmd ? <CopyCommand command={lesson.cmd} /> : null}
+      {firmware ? <InstallPanel key={firmware} env={firmware} /> : null}
       <LabSourceLink cmd={lesson.cmd} className={styles.source} />
 
       {steps.total ? (

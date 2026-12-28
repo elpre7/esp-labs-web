@@ -43,6 +43,23 @@
     "ticked_other": "{{ticked}} étapes cochées sur {{count}}",
     "ticked_many": "{{ticked}} étapes cochées sur {{count}}"
   },
+  "install": {
+    "button": "Installer sur la carte",
+    "again": "Installer à nouveau",
+    "hint": "Branche le port <b>COM</b> avec un câble de données, puis choisis-le dans la liste. Cela remplace le programme actuel de la carte.",
+    "keep": "Laisse le câble branché et cette page ouverte.",
+    "elsewhere": "Pour installer ce labo sur une vraie carte, ouvre cette page dans Chrome ou Edge sur un ordinateur.",
+    "preparing": "Connexion à la carte…",
+    "writing": "Écriture du labo sur la carte…",
+    "done": "Installé et vérifié. Ta carte a redémarré avec ce labo.",
+    "problem": {
+      "busy": "Un autre programme utilise le port. Ferme le moniteur série et réessaie.",
+      "noAnswer": "La carte ne répond pas. Maintiens <code>BOOT</code>, appuie sur <code>RST</code>, relâche <code>BOOT</code> et réessaie.",
+      "wrongChip": "Cette carte n'est pas un ESP32-S3. Rien n'y a été écrit.",
+      "download": "Le programme du labo n'a pas pu être téléchargé. Vérifie ta connexion internet et réessaie.",
+      "lost": "La connexion a été perdue pendant l'écriture. Vérifie le câble et réinstalle."
+    }
+  },
   "pins": {
     "label": "Sur la carte",
     "usb": "Port COM"

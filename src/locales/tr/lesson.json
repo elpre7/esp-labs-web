@@ -42,6 +42,23 @@
     "ticked_one": "{{count}} adımdan {{ticked}} tanesi işaretli",
     "ticked_other": "{{count}} adımdan {{ticked}} tanesi işaretli"
   },
+  "install": {
+    "button": "Karta yükle",
+    "again": "Yeniden yükle",
+    "hint": "<b>COM</b> portunu veri kablosuyla bağla, sonra listeden seç. Kartta şu an olan programın yerini alır.",
+    "keep": "Kabloyu bağlı, bu sayfayı açık bırak.",
+    "elsewhere": "Bu lab'ı gerçek bir karta yüklemek için bu sayfayı bir bilgisayarda Chrome veya Edge ile aç.",
+    "preparing": "Kartla bağlantı kuruluyor…",
+    "writing": "Lab karta yazılıyor…",
+    "done": "Yüklendi ve denetlendi. Kartın bu lab ile yeniden başladı.",
+    "problem": {
+      "busy": "Portu başka bir program kullanıyor. Seri monitörü kapat ve yeniden dene.",
+      "noAnswer": "Kart yanıt vermiyor. <code>BOOT</code> düğmesini basılı tut, <code>RST</code> düğmesine bas, <code>BOOT</code> düğmesini bırak ve yeniden dene.",
+      "wrongChip": "Bu kart bir ESP32-S3 değil. Üzerine hiçbir şey yazılmadı.",
+      "download": "Lab programı indirilemedi. İnternet bağlantını denetle ve yeniden dene.",
+      "lost": "Yazma sırasında bağlantı koptu. Kabloyu denetle ve yeniden yükle."
+    }
+  },
   "pins": {
     "label": "Kartta",
     "usb": "COM portu"

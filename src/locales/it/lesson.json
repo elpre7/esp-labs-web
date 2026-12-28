@@ -43,6 +43,23 @@
     "ticked_many": "{{ticked}} passi su {{count}} spuntati",
     "ticked_other": "{{ticked}} passi su {{count}} spuntati"
   },
+  "install": {
+    "button": "Installa sulla scheda",
+    "again": "Installa di nuovo",
+    "hint": "Collega la porta <b>COM</b> con un cavo dati, poi sceglila dall'elenco. Sostituisce il programma ora sulla scheda.",
+    "keep": "Lascia il cavo collegato e questa pagina aperta.",
+    "elsewhere": "Per installare questo lab su una scheda vera, apri questa pagina in Chrome o Edge su un computer.",
+    "preparing": "Collegamento alla scheda…",
+    "writing": "Scrittura del lab sulla scheda…",
+    "done": "Installato e verificato. La tua scheda si è riavviata con questo lab.",
+    "problem": {
+      "busy": "Un altro programma sta usando la porta. Chiudi il monitor seriale e riprova.",
+      "noAnswer": "La scheda non risponde. Tieni premuto <code>BOOT</code>, tocca <code>RST</code>, rilascia <code>BOOT</code> e riprova.",
+      "wrongChip": "Quella scheda non è un ESP32-S3. Non è stato scritto nulla.",
+      "download": "Il programma del lab non è stato scaricato. Controlla la connessione a internet e riprova.",
+      "lost": "La connessione si è interrotta durante la scrittura. Controlla il cavo e installa di nuovo."
+    }
+  },
   "pins": {
     "label": "Sulla scheda",
     "usb": "Porta COM"
