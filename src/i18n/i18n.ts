@@ -2,6 +2,7 @@ import i18next, { type BackendModule, type ResourceKey } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { createLogger } from "@/lib/logger";
 import { applyHead } from "./document-head";
+import { waitForFallback } from "./fallback-ready";
 import { browserLanguages, localeChoiceStore } from "./locale-store";
 import { isLocale, LOCALE_INFO, type Locale, LOCALES, resolveLocale, SOURCE_LOCALE } from "./locales";
 import { CORE_NAMESPACES, DEFAULT_NAMESPACE } from "./namespaces";
@@ -11,7 +12,8 @@ const log = createLogger("i18n");
 
 // Every interface catalogue is its own chunk: a reader downloads only their language, and only
 // the namespaces on screen. A namespace a language has not translated yet resolves to nothing,
-// so its keys fall back to English one by one.
+// so its keys fall back to English one by one; that is why a namespace only counts as loaded
+// once its English catalogue is in as well (waitForFallback).
 const CATALOGUES = import.meta.glob<ResourceKey>("../locales/*/*.json", { import: "default" });
 
 const lazyCatalogues: BackendModule = {
@@ -27,7 +29,7 @@ const lazyCatalogues: BackendModule = {
   },
 };
 
-export const i18n = i18next.createInstance();
+export const i18n = waitForFallback(i18next.createInstance(), SOURCE_LOCALE);
 
 /** The language on screen now. */
 export const currentLocale = (): Locale => {
