@@ -1,0 +1,28 @@
+.toggle {
+  min-height: 44px;
+  padding-inline: 16px;
+}
+.hint {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.live {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.live > :first-child {
+  justify-self: stretch;
+}
+.problem {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 600;
+  color: var(--danger);
+}
+.problem:empty {
+  display: none;
+}

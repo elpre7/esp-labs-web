@@ -21,9 +21,6 @@ export class InstallError extends Error {
 const named = (error: unknown, ...names: readonly string[]) =>
   error instanceof Error && names.includes(error.name);
 
-/** Closing the browser's port list is a change of mind, not a failure. */
-export const isPortDismissed = (error: unknown): boolean => named(error, "NotFoundError");
-
 /** Why the first contact failed: the port would not open, or it opened and nobody answered. */
 export const connectProblem = (error: unknown): InstallProblem =>
   named(error, "InvalidStateError", "NetworkError") ? "busy" : "noAnswer";

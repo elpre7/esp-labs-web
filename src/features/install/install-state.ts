@@ -8,7 +8,7 @@ export type InstallState =
   | { readonly step: "failed"; readonly problem: InstallProblem };
 
 export type InstallEvent =
-  | { readonly type: "started" | "connected" | "finished" | "dismissed" }
+  | { readonly type: "started" | "connected" | "finished" }
   | { readonly type: "written"; readonly share: number }
   | { readonly type: "failed"; readonly problem: InstallProblem };
 
@@ -21,8 +21,6 @@ export function installReducer(state: InstallState, event: InstallEvent): Instal
   switch (event.type) {
     case "started":
       return { step: "preparing" };
-    case "dismissed":
-      return IDLE;
     case "connected":
       return { step: "writing", share: 0 };
     case "written":

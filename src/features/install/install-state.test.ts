@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { IDLE, type InstallEvent, installReducer, isBusy } from "./install-state";
-import { connectProblem, InstallError, isPortDismissed, problemOf } from "./problem";
+import { connectProblem, InstallError, problemOf } from "./problem";
 
 const run = (...events: readonly InstallEvent[]) => events.reduce(installReducer, IDLE);
 const named = (name: string) => Object.assign(new Error(name), { name });
@@ -28,11 +28,6 @@ describe("installReducer", () => {
 });
 
 describe("problems", () => {
-  it("tells a closed port list from a failure", () => {
-    expect(isPortDismissed(named("NotFoundError"))).toBe(true);
-    expect(isPortDismissed(named("SecurityError"))).toBe(false);
-  });
-
   it("tells a port in use from a silent board", () => {
     expect(connectProblem(named("NetworkError"))).toBe("busy");
     expect(connectProblem(named("InvalidStateError"))).toBe("busy");

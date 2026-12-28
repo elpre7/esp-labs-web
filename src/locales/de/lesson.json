@@ -52,12 +52,21 @@
     "writing": "Das Lab wird auf das Board geschrieben…",
     "done": "Installiert und geprüft. Dein Board ist mit diesem Lab neu gestartet.",
     "problem": {
-      "busy": "Ein anderes Programm benutzt den Port. Schließ den seriellen Monitor und versuch es noch einmal.",
+      "busy": "Ein anderes Programm benutzt den Port: ein serieller Monitor in einem Terminal oder ein anderer Tab mit dieser Seite. Schließ es und versuch es noch einmal.",
       "noAnswer": "Das Board antwortet nicht. Halte <code>BOOT</code>, tippe <code>RST</code>, lass <code>BOOT</code> los und versuch es noch einmal.",
       "wrongChip": "Dieses Board ist kein ESP32-S3. Es wurde nichts darauf geschrieben.",
       "download": "Das Programm des Labs wurde nicht heruntergeladen. Prüf deine Internetverbindung und versuch es noch einmal.",
       "lost": "Die Verbindung ist beim Schreiben abgebrochen. Prüf das Kabel und installiere noch einmal."
     }
+  },
+  "monitor": {
+    "open": "Seriellen Monitor öffnen",
+    "close": "Seriellen Monitor schließen",
+    "hint": "Sieh, was das Board sagt, und schick ihm Befehle. Beim Öffnen startet das Board neu.",
+    "title": "Dein Board, live",
+    "label": "Serieller Monitor deines Boards",
+    "restart": "Board neu starten",
+    "lost": "Das Board wurde getrennt. Prüf das Kabel und öffne den Monitor noch einmal."
   },
   "pins": {
     "label": "Auf dem Board",

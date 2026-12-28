@@ -53,12 +53,21 @@
     "writing": "Écriture du labo sur la carte…",
     "done": "Installé et vérifié. Ta carte a redémarré avec ce labo.",
     "problem": {
-      "busy": "Un autre programme utilise le port. Ferme le moniteur série et réessaie.",
+      "busy": "Un autre programme utilise le port : un moniteur série dans un terminal, ou un autre onglet avec cette page. Ferme-le et réessaie.",
       "noAnswer": "La carte ne répond pas. Maintiens <code>BOOT</code>, appuie sur <code>RST</code>, relâche <code>BOOT</code> et réessaie.",
       "wrongChip": "Cette carte n'est pas un ESP32-S3. Rien n'y a été écrit.",
       "download": "Le programme du labo n'a pas pu être téléchargé. Vérifie ta connexion internet et réessaie.",
       "lost": "La connexion a été perdue pendant l'écriture. Vérifie le câble et réinstalle."
     }
+  },
+  "monitor": {
+    "open": "Ouvrir le moniteur série",
+    "close": "Fermer le moniteur série",
+    "hint": "Regarde ce que dit la carte et envoie-lui des commandes. L'ouvrir redémarre la carte.",
+    "title": "Ta carte, en direct",
+    "label": "Moniteur série de ta carte",
+    "restart": "Redémarrer la carte",
+    "lost": "La carte a été déconnectée. Vérifie le câble et ouvre à nouveau le moniteur."
   },
   "pins": {
     "label": "Sur la carte",

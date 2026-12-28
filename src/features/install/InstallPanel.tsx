@@ -1,33 +1,27 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { RichText } from "@/ui/RichText";
+import type { InstallState } from "./install-state";
 import styles from "./InstallPanel.module.css";
-import { boardSerial, useInstall } from "./use-install";
 
-/**
- * "Install on the board": writes the lab to a real ESP32-S3 on the USB cable, from the browser.
- * Where the browser cannot open a serial port (phones, Safari, Firefox) it says what can.
- */
-export function InstallPanel({ env }: { env: string }) {
+interface InstallPanelProps {
+  state: InstallState;
+  busy: boolean;
+  onInstall: () => void;
+}
+
+/** "Install on the board": the button, what it needs, and how it is going. */
+export function InstallPanel({ state, busy, onInstall }: InstallPanelProps) {
   const { t } = useTranslation("lesson");
-  const { state, busy, install } = useInstall(env);
   const hintId = useId();
-  const serial = boardSerial();
-
-  if (!serial) {
-    return (
-      <p className={styles.elsewhere}>{t("install.elsewhere")}</p>
-    );
-  }
-
   return (
-    <div className={styles.panel}>
+    <>
       <button
         type="button"
         className={styles.go}
         disabled={busy}
         aria-describedby={hintId}
-        onClick={() => void install(serial)}
+        onClick={onInstall}
       >
         {t(state.step === "done" || state.step === "failed" ? "install.again" : "install.button")}
       </button>
@@ -43,6 +37,6 @@ export function InstallPanel({ env }: { env: string }) {
         {state.step === "done" ? <RichText text={t("install.done")} /> : null}
         {state.step === "failed" ? <RichText text={t(`install.problem.${state.problem}`)} /> : null}
       </p>
-    </div>
+    </>
   );
 }

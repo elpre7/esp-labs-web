@@ -54,12 +54,21 @@
     "writing": "Zapisywanie labu na płytce…",
     "done": "Zainstalowano i sprawdzono. Płytka uruchomiła się ponownie z tym labem.",
     "problem": {
-      "busy": "Inny program używa tego portu. Zamknij monitor portu szeregowego i spróbuj ponownie.",
+      "busy": "Inny program używa tego portu: monitor portu szeregowego w terminalu albo inna karta z tą stroną. Zamknij go i spróbuj ponownie.",
       "noAnswer": "Płytka nie odpowiada. Przytrzymaj <code>BOOT</code>, naciśnij <code>RST</code>, puść <code>BOOT</code> i spróbuj ponownie.",
       "wrongChip": "Ta płytka to nie ESP32-S3. Nic na niej nie zapisano.",
       "download": "Nie udało się pobrać programu labu. Sprawdź połączenie z internetem i spróbuj ponownie.",
       "lost": "Połączenie zostało przerwane podczas zapisu. Sprawdź kabel i zainstaluj ponownie."
     }
+  },
+  "monitor": {
+    "open": "Otwórz monitor portu szeregowego",
+    "close": "Zamknij monitor portu szeregowego",
+    "hint": "Zobacz, co mówi płytka, i wpisuj do niej polecenia. Otwarcie uruchamia płytkę ponownie.",
+    "title": "Twoja płytka na żywo",
+    "label": "Monitor portu szeregowego twojej płytki",
+    "restart": "Uruchom płytkę ponownie",
+    "lost": "Płytka została odłączona. Sprawdź kabel i otwórz monitor ponownie."
   },
   "pins": {
     "label": "Na płytce",

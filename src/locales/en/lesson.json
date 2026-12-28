@@ -52,12 +52,21 @@
     "writing": "Writing the lab to the board…",
     "done": "Installed and checked. Your board has restarted with this lab.",
     "problem": {
-      "busy": "Another program is using the port. Close the serial monitor and try again.",
+      "busy": "Another program is using the port: a serial monitor in a terminal, or another tab with this page. Close it and try again.",
       "noAnswer": "The board does not answer. Hold <code>BOOT</code>, tap <code>RST</code>, release <code>BOOT</code> and try again.",
       "wrongChip": "That board is not an ESP32-S3. Nothing was written to it.",
       "download": "The lab's program did not download. Check your internet connection and try again.",
       "lost": "The connection was lost while writing. Check the cable and install again."
     }
+  },
+  "monitor": {
+    "open": "Open the serial monitor",
+    "close": "Close the serial monitor",
+    "hint": "See what the board says and type commands to it. Opening it restarts the board.",
+    "title": "Your board, live",
+    "label": "Serial monitor of your board",
+    "restart": "Restart the board",
+    "lost": "The board was disconnected. Check the cable and open the monitor again."
   },
   "pins": {
     "label": "On the board",

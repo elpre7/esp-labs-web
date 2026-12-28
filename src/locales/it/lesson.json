@@ -53,12 +53,21 @@
     "writing": "Scrittura del lab sulla scheda…",
     "done": "Installato e verificato. La tua scheda si è riavviata con questo lab.",
     "problem": {
-      "busy": "Un altro programma sta usando la porta. Chiudi il monitor seriale e riprova.",
+      "busy": "Un altro programma sta usando la porta: un monitor seriale in un terminale, o un'altra scheda del browser con questa pagina. Chiudilo e riprova.",
       "noAnswer": "La scheda non risponde. Tieni premuto <code>BOOT</code>, tocca <code>RST</code>, rilascia <code>BOOT</code> e riprova.",
       "wrongChip": "Quella scheda non è un ESP32-S3. Non è stato scritto nulla.",
       "download": "Il programma del lab non è stato scaricato. Controlla la connessione a internet e riprova.",
       "lost": "La connessione si è interrotta durante la scrittura. Controlla il cavo e installa di nuovo."
     }
+  },
+  "monitor": {
+    "open": "Apri il monitor seriale",
+    "close": "Chiudi il monitor seriale",
+    "hint": "Guarda cosa dice la scheda e scrivile dei comandi. Aprirlo riavvia la scheda.",
+    "title": "La tua scheda, dal vivo",
+    "label": "Monitor seriale della tua scheda",
+    "restart": "Riavvia la scheda",
+    "lost": "La scheda è stata scollegata. Controlla il cavo e apri di nuovo il monitor."
   },
   "pins": {
     "label": "Sulla scheda",

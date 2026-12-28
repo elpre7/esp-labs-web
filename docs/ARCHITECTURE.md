@@ -184,13 +184,15 @@ flowchart TB
 - **Learning aids**: guess first (a quiz or "what do you think?"), line-by-line player, line lens, new-word cards and the phrasebook (words you met are remembered), the map ("setup once, loop forever" and their calls), and an understanding ring (share of the lab's own code lines you read through stops, scenes or the lens).
 - **Checks**: `src/content/code/code-content.test.ts` fails when a lesson's env disappears or a hand-written tour anchor no longer matches the firmware.
 
-## Installing a lab on a real board
+## The real board: installing a lab, serial monitor
 
-Under a lesson's flash command, **Install on the board** (`features/install/`) does the same as `pio run -t upload` from Chrome or Edge on a computer, over Web Serial. Other browsers (phones, Safari, Firefox) get a line saying where to open the page.
+Under a lesson's flash command (`features/lesson/RealBoard.tsx`), **Install on the board** (`features/install/`) and **Open the serial monitor** (`features/monitor/`) do the same as `pio run -t upload -t monitor` from Chrome or Edge on a computer, over Web Serial. Other browsers (phones, Safari, Firefox) get a line saying where to open the page.
 
 - **Where the programs come from.** `tools/binaries/build.ts` compiles the labs with PlatformIO and writes, per env, `<env>.json` (addresses, sizes, checksums) and its images, named after their content. `.github/workflows/firmware.yml` runs it on six runners for one pinned esp-labs commit and caches the result; the Pages workflow builds the code reader from the same commit. `tools/binaries/vite-plugin.ts` ships the folder (`BINARIES_DIR`) under `binaries/`; without it the button is not in the build.
 - **What is written.** Four images: bootloader, partition table, boot selector, program. `pack.ts` proves their addresses against PlatformIO's own merged image, but the merged image is not used: its padding would erase what the board saved (a Wi-Fi password, paired phones).
-- **Steps.** `use-install.ts` asks for the port first (the browser needs the click), `download.ts` fetches the images and checks each SHA-256, `flash.ts` drives Espressif's [esptool-js](https://github.com/espressif/esptool-js) (loaded on demand): connect, refuse anything but an ESP32-S3, write, compare each image with the MD5 the chip reads back, restart, free the port.
+- **The port** (`lib/board-serial.ts`) has one user at a time: installing closes the monitor and opens it again at the end. The reader picks it once (the browser needs a click for that); after an ESP32-S3 has answered it is reused until it is unplugged. `restartBoard` drives the reset line itself, because esptool-js's own reset leaves the board waiting.
+- **Installing.** `download.ts` fetches the images and checks each SHA-256, `flash.ts` drives Espressif's [esptool-js](https://github.com/espressif/esptool-js) (loaded on demand): connect, refuse anything but an ESP32-S3, write, compare each image with the MD5 the chip reads back, restart, free the port.
+- **The monitor.** `monitor.ts` opens the port at 115200, restarts the board so its start-up lines show, and turns bytes into text; `ui/terminal` shows it, the same component as the simulated monitors (`TerminalLog.write` takes raw text in pieces, with the reader's clock and 500 lines). What passes through is never logged: it can hold a Wi-Fi password. It closes when the reader leaves the lesson.
 - **Failures** are one of five problems (`problem.ts`), each with the fix in the reader's language. State is a pure reducer (`install-state.ts`).
 - The compiled labs are not precached: installing one needs a connection.
 

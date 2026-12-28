@@ -1,11 +1,4 @@
-/* Under the flash command: the same job in one click, with what it needs and how it is going. */
-.panel {
-  margin-top: 10px;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px 12px;
-}
+/* Placed in the grid of the real board panel (features/lesson/RealBoard). */
 .go {
   font: 700 14px var(--font-body);
   border: 1px solid var(--ink);
@@ -47,15 +40,4 @@
 }
 .status[data-step="failed"] {
   color: var(--danger);
-}
-.elsewhere {
-  margin-block: 10px 0;
-  margin-inline: 0;
-  font-size: 13.5px;
-  color: var(--muted);
-}
-@media (max-width: 559px) {
-  .panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

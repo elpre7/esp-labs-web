@@ -1,5 +1,5 @@
 > [!NOTE]
-> Copia personal de [agharsallah/esp-labs-web](https://github.com/agharsallah/esp-labs-web) (licencia MIT, de Abderrehmen Gharsallah), publicada en **https://elpre7.github.io/esp-labs-web/?lang=es**. Esta copia añade el botón **Instalar en la placa**, que graba cada laboratorio en un ESP32-S3 real desde Chrome o Edge en un ordenador. El README original sigue abajo; sus enlaces y sus instrucciones de Vercel son del proyecto original.
+> Copia personal de [agharsallah/esp-labs-web](https://github.com/agharsallah/esp-labs-web) (licencia MIT, de Abderrehmen Gharsallah), publicada en **https://elpre7.github.io/esp-labs-web/?lang=es**. Esta copia añade el botón **Instalar en la placa**, que graba cada laboratorio en un ESP32-S3 real desde Chrome o Edge en un ordenador, y un **monitor serie** para leer la placa y escribirle órdenes. El README original sigue abajo; sus enlaces y sus instrucciones de Vercel son del proyecto original.
 
 <div align="center">
 

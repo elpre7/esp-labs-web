@@ -1,4 +1,5 @@
-import type { ESPLoader, Transport } from "esptool-js";
+import type { ESPLoader } from "esptool-js";
+import { BOARD_BAUD, restartBoard } from "@/lib/board-serial";
 import { createLogger, errorData } from "@/lib/logger";
 import type { FlashFile } from "./download";
 import { connectProblem, InstallError } from "./problem";
@@ -6,11 +7,8 @@ import { connectProblem, InstallError } from "./problem";
 const log = createLogger("install");
 
 const CHIP = "ESP32-S3";
-/** The bootloader answers at 115200; the images then go four times faster. */
-const ROM_BAUD = 115_200;
+/** The bootloader answers at the labs' own speed; the images then go four times faster. */
 const FLASH_BAUD = 460_800;
-/** How long the reset line stays down. */
-const RESET_MS = 100;
 
 export interface FlashListener {
   onConnected(): void;
@@ -19,24 +17,11 @@ export interface FlashListener {
 }
 
 /**
- * Restarts the board into its program. RTS alone holds the chip's reset line down; with DTR on as
- * well nothing happens, and DTR alone would leave it waiting in its bootloader. esptool-js's own
- * "hard_reset" only releases RTS, so the board would stay where it is. (`setRTS` also repeats DTR,
- * without which Windows' USB serial driver does not send the change.)
- */
-export async function restart(transport: Pick<Transport, "setDTR" | "setRTS">): Promise<void> {
-  await transport.setDTR(false);
-  await transport.setRTS(true);
-  await new Promise((resolve) => setTimeout(resolve, RESET_MS));
-  await transport.setRTS(false);
-}
-
-/**
  * Resets the board into its bootloader, checks the chip and speeds the line up. Writes nothing to
  * the flash. These are the steps of esptool-js's own `main()`, which cannot be used here: on an
  * ESP32-S3 it also reads the chip revision from a register that only the first ESP32 has.
  */
-async function connect(loader: ESPLoader, transport: Transport): Promise<void> {
+async function connect(loader: ESPLoader, port: SerialPort): Promise<void> {
   try {
     await loader.detectChip();
   } catch (cause) {
@@ -45,7 +30,7 @@ async function connect(loader: ESPLoader, transport: Transport): Promise<void> {
   const { chip } = loader;
   if (chip.CHIP_NAME !== CHIP) {
     // Let that board go back to its own program.
-    await restart(transport);
+    await restartBoard(port);
     throw new InstallError("wrongChip");
   }
   // Only logged, and used to pick the helper program on chips that have more than one.
@@ -97,15 +82,16 @@ export async function flash(
   const loader = new ESPLoader({
     transport,
     baudrate: FLASH_BAUD,
-    romBaudrate: ROM_BAUD,
+    romBaudrate: BOARD_BAUD,
     terminal: { clean: () => {}, write: () => {}, writeLine: (line) => log.debug(line.trim()) },
   });
   try {
-    await connect(loader, transport);
+    await connect(loader, port);
     onConnected();
     try {
       await write(loader, files, onWritten);
-      await restart(transport);
+      // esptool-js's own "hard_reset" only releases the reset line, which nobody has pulled down.
+      await restartBoard(port);
     } catch (cause) {
       throw new InstallError("lost", { cause });
     }

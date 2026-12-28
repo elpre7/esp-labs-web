@@ -1,5 +1,6 @@
 import {
   type FormEvent,
+  type UIEvent,
   useId,
   useLayoutEffect,
   useRef,
@@ -16,34 +17,46 @@ export function useTerminalLog(): TerminalLog {
   return log;
 }
 
+/** Closer than this to the last line (px) counts as reading it. */
+const NEAR_END = 24;
+
 interface TerminalProps {
   log: TerminalLog;
   /** The command that opened this monitor, shown in the title bar. */
   title: string;
+  /** What a screen reader calls it; a simulated monitor unless it says otherwise. */
+  label?: string;
   /** When set, the monitor has an input line; each submitted line is passed here. */
   onCommand?: (line: string) => void;
   /** Visible height in lines (default 230 px worth). */
   height?: number;
 }
 
-/** A simulated serial monitor: time-stamped, colour-coded lines and an optional input. */
-export function Terminal({ log, title, onCommand, height }: TerminalProps) {
+/** A serial monitor: time-stamped, colour-coded lines and an optional input. */
+export function Terminal({ log, title, label, onCommand, height }: TerminalProps) {
   const lines = useSyncExternalStore(log.subscribe, log.getSnapshot, log.getSnapshot);
   const outRef = useRef<HTMLDivElement>(null);
+  const following = useRef(true);
   const inputId = useId();
   const [draft, setDraft] = useState("");
   const { t } = useTranslation();
 
-  // Follow the newest line, like a real monitor.
+  // Follow the newest line, like a real monitor, unless the reader has scrolled up to an older one.
   useLayoutEffect(() => {
     const out = outRef.current;
-    if (out) out.scrollTop = out.scrollHeight;
+    if (out && following.current) out.scrollTop = out.scrollHeight;
   }, [lines]);
+
+  function onScroll(e: UIEvent<HTMLDivElement>) {
+    const { scrollHeight, scrollTop, clientHeight } = e.currentTarget;
+    following.current = scrollHeight - scrollTop - clientHeight < NEAR_END;
+  }
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const line = draft.trim();
     setDraft("");
+    following.current = true;
     if (line) onCommand?.(line);
   }
 
@@ -60,7 +73,8 @@ export function Terminal({ log, title, onCommand, height }: TerminalProps) {
         // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- focusable so keyboard users can reach it
         tabIndex={0}
         role="log"
-        aria-label={t("ui.terminal.label")}
+        aria-label={label ?? t("ui.terminal.label")}
+        onScroll={onScroll}
         style={height ? { height } : undefined}
       >
         {lines.map((l) => (

@@ -4,7 +4,6 @@ import type { ResolvedLesson } from "@/domain/lesson";
 import type { LessonState } from "@/domain/progress";
 import { envOfCommand } from "@/features/code/queries";
 import { isInstallBuilt } from "@/features/install/download";
-import { InstallPanel } from "@/features/install/InstallPanel";
 import { StateBadge } from "@/features/progress/LessonState";
 import { goToSection } from "@/lib/active-section";
 import { CopyCommand } from "@/ui/CopyCommand";
@@ -14,6 +13,7 @@ import { RichText } from "@/ui/RichText";
 import { LabSourceLink } from "./LabSourceLink";
 import styles from "./LessonHeader.module.css";
 import { PinsUsed } from "./PinsUsed";
+import { RealBoard } from "./RealBoard";
 import { VariantSwitch } from "./VariantSwitch";
 
 /**
@@ -129,7 +129,7 @@ export function LessonHeader({
       </div>
 
       {lesson.cmd ? <CopyCommand command={lesson.cmd} /> : null}
-      {firmware ? <InstallPanel key={firmware} env={firmware} /> : null}
+      {firmware ? <RealBoard key={firmware} env={firmware} /> : null}
       <LabSourceLink cmd={lesson.cmd} className={styles.source} />
 
       {steps.total ? (
